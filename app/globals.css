@@ -1,0 +1,391 @@
+/* ═══════════════════════════════════════════════════════════════
+   VEXORA — Luxury Typography System
+   Headlines : Cormorant Garamond (elegant editorial serif)
+   Body/UI   : DM Sans (clean, modern, highly legible)
+   Brand     : Orbitron (VEXORA wordmark only)
+   Numerals  : DM Mono (monospace stats)
+═══════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Orbitron:wght@700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens ─────────────────────────────────────────── */
+:root {
+  --bg:            #020c17;
+  --surface:       #03111f;
+  --card:          #051828;
+  --cyan:          #00c8f0;
+  --cyan-bright:   #40deff;
+  --cyan-dim:      rgba(0,200,240,0.1);
+  --blue:          #0050aa;
+  --blue-mid:      #006fcc;
+  --white:         #eef6ff;
+  --white-dim:     rgba(238,246,255,0.7);
+  --muted:         rgba(140,195,225,0.45);
+  --border:        rgba(0,200,240,0.09);
+  --border-hover:  rgba(0,200,240,0.3);
+
+  --font-serif:   'Cormorant Garamond', 'Georgia', serif;
+  --font-sans:    'DM Sans', system-ui, sans-serif;
+  --font-mono:    'DM Mono', 'SF Mono', monospace;
+  --font-brand:   'Orbitron', sans-serif;
+}
+
+/* ── Reset ──────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Body ────────────────────────────────────────────────────── */
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  overflow-x: hidden;
+}
+
+/* ── Headings — Cormorant Garamond ──────────────────────────── */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    color: var(--white);
+    line-height: 1.05;
+    font-weight: 600;
+  }
+
+  /* Fluid heading sizes */
+  h1 {
+    font-size: clamp(2.6rem, 6vw, 5.5rem);
+    letter-spacing: -0.01em;
+    font-weight: 600;
+    line-height: 1.0;
+  }
+  h2 {
+    font-size: clamp(2rem, 4vw, 3.8rem);
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+  }
+  h3 {
+    font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+    letter-spacing: -0.005em;
+    line-height: 1.15;
+  }
+  h4 {
+    font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+    letter-spacing: 0;
+    line-height: 1.3;
+    font-family: var(--font-sans);
+    font-weight: 600;
+  }
+
+  p {
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  a { text-decoration: none; color: inherit; }
+
+  button, input, select, textarea {
+    font-family: var(--font-sans);
+  }
+}
+
+/* ── VEXORA brand wordmark ─────────────────────────────────── */
+.vexora-text {
+  font-family: var(--font-brand);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+/* ── Gradient text ──────────────────────────────────────────── */
+.grad-main {
+  background: linear-gradient(125deg, #60e0ff 0%, #00c8f0 35%, #0099cc 70%, #0050aa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.grad-cool {
+  background: linear-gradient(125deg, #00c8f0 0%, #0050aa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.grad-white {
+  background: linear-gradient(150deg, #ffffff 0%, #a8d8f0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Section label ─────────────────────────────────────────── */
+.sec-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--cyan);
+  margin-bottom: 18px;
+}
+.sec-label::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
+  flex-shrink: 0;
+}
+
+/* ── Stat numbers (DM Mono) ─────────────────────────────────── */
+.text-stat {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+/* ── Backgrounds ─────────────────────────────────────────────── */
+.bg-hero {
+  background:
+    radial-gradient(ellipse 110% 65% at 10% -5%, rgba(0,80,170,0.5) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 90% 8%,  rgba(0,200,240,0.22) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 60% at 50% 110%,rgba(0,100,180,0.18) 0%, transparent 55%),
+    var(--bg);
+}
+.bg-section-2 {
+  background:
+    radial-gradient(ellipse 90% 60% at 100% 50%, rgba(0,80,170,0.13) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 0% 20%,  rgba(0,200,240,0.07) 0%, transparent 50%),
+    var(--surface);
+}
+
+/* ── Cards ────────────────────────────────────────────────────── */
+.card-v {
+  background: rgba(5, 24, 40, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+.card-v:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-5px);
+  box-shadow:
+    0 24px 70px rgba(0,200,240,0.1),
+    0 0 0 1px rgba(0,200,240,0.05),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+.card-glass {
+  background: rgba(3, 14, 26, 0.55);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.07),
+    0 20px 60px rgba(0,0,0,0.45);
+}
+
+/* ── Buttons ──────────────────────────────────────────────────── */
+.btn-main {
+  background: linear-gradient(135deg, #0050aa 0%, #007acc 55%, #00c8f0 100%);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  padding: 13px 30px;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 0 28px rgba(0,200,240,0.32), 0 4px 18px rgba(0,80,170,0.38);
+}
+.btn-main::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.14) 0%, transparent 60%);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.btn-main:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 0 45px rgba(0,200,240,0.55), 0 10px 35px rgba(0,80,170,0.45);
+}
+.btn-main:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.btn-ghost {
+  background: rgba(0,200,240,0.04);
+  border: 1px solid rgba(0,200,240,0.2);
+  color: rgba(0,200,240,0.85);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  padding: 13px 30px;
+  border-radius: 100px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-ghost:hover {
+  background: rgba(0,200,240,0.09);
+  border-color: rgba(0,200,240,0.45);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(0,200,240,0.15);
+}
+
+/* ── Input fields ─────────────────────────────────────────────── */
+.input-premium {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--white);
+  background: rgba(0,200,240,0.04);
+  border: 1px solid rgba(0,200,240,0.12);
+  border-radius: 12px;
+  padding: 13px 16px;
+  width: 100%;
+  outline: none;
+  transition: all 0.22s ease;
+  line-height: 1.5;
+}
+.input-premium::placeholder { color: rgba(100,160,200,0.35); }
+.input-premium:focus {
+  border-color: rgba(0,200,240,0.4);
+  background: rgba(0,200,240,0.07);
+  box-shadow: 0 0 0 3px rgba(0,200,240,0.07);
+}
+
+/* ── Glow helpers ──────────────────────────────────────────────── */
+.glow-c {
+  box-shadow: 0 0 44px rgba(0,200,240,0.5), 0 0 90px rgba(0,200,240,0.15);
+}
+.text-glow { filter: drop-shadow(0 0 10px rgba(0,200,240,0.5)); }
+
+/* ── Patterns ─────────────────────────────────────────────────── */
+.dot-grid {
+  background-image: radial-gradient(rgba(0,200,240,0.1) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.circuit-bg {
+  background-image:
+    linear-gradient(rgba(0,200,240,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,200,240,0.03) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* ── Marquee ──────────────────────────────────────────────────── */
+@keyframes marquee   { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+@keyframes marquee-r { from { transform: translateX(0) } to { transform: translateX(-33.333%) } }
+.mq   { animation: marquee   28s linear infinite; }
+.mq-r { animation: marquee-r 36s linear infinite; }
+
+
+
+
+
+/* ── Float ────────────────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+.float { animation: float 6s ease-in-out infinite; }
+
+/* ── Fade up ──────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.65s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* ── Divider ──────────────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,200,240,0.2), rgba(0,80,170,0.18), transparent);
+}
+
+/* ── Modal backdrop ───────────────────────────────────────────── */
+.modal-backdrop {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(2, 10, 20, 0.92);
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--blue), var(--cyan));
+  border-radius: 2px;
+}
+
+/* ── Selection ────────────────────────────────────────────────── */
+::selection {
+  background: rgba(0,200,240,0.22);
+  color: #fff;
+}
+
+/* ── Focus ────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid rgba(0,200,240,0.45);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Utility ──────────────────────────────────────────────────── */
+.font-serif  { font-family: var(--font-serif) !important; }
+.font-sans   { font-family: var(--font-sans) !important; }
+.font-mono   { font-family: var(--font-mono) !important; }
+.font-brand  { font-family: var(--font-brand) !important; }
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Tag/badge ────────────────────────────────────────────────── */
+.tag {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
